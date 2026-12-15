@@ -3,10 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="./script.js"></script>
+    <title>Rock, Paper, Scissors</title>
+    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    
+    <header>
+        <div class="container">
+            <h1>Rock, Paper, Scissors</h1>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="rps-display">
+                <h2>Scoreboard</h2>
+                <div class="scores">
+                    <div>
+                        <p>You</p>
+                        <p class="score" id="humanScore">0</p>
+                    </div>
+                    <div>
+                        <p>Computer</p>
+                        <p class="score" id="computerScore">0</p>
+                    </div>
+                </div>
+                <p id="anounce">&nbsp</p>
+            </div>
+            <div class="rps-picker">
+                <figure class="rps-option" id="rock">
+                    <p>🪨</p>
+                    <figcaption>Rock</figcaption>
+                </figure>
+                <figure class="rps-option" id="paper">
+                    <p>📃</p>
+                    <figcaption>Paper</figcaption>
+                </figure>
+                <figure class="rps-option" id="scissors">
+                    <p>✂️</p>
+                    <figcaption>Scissors</figcaption>
+                </figure>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            Made as part of The Odin Project
+        </div>
+    </footer>
 </body>
 </html>

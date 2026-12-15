@@ -1,44 +1,57 @@
 let humanScore = 0;
 let computerScore = 0;
 
+const anounce = document.querySelector("#anounce")
+const humanScoreElement = document.querySelector("#humanScore")
+const computerScoreElement = document.querySelector("#computerScore")
+
 function getComputerChoice() {
     const choice = Math.floor(Math.random()*3);
     const options = ["rock", "paper", "scissors"];
     return options[choice];
 }
 
-function getHumanChoice() {
-    return prompt("Please pick rock, paper or scissors")
+function displayResult(string) {
+    anounce.textContent = string;
+    humanScoreElement.textContent = humanScore
+    computerScoreElement.textContent = computerScore
 }
 
-function playRound(a, b) {
-    a = a.toLowerCase();
-    if (a == b){
-        console.log("You tied")
+function playRound(choice) {
+    const computerChoice = getComputerChoice()
+    if (choice === computerChoice){
+        displayResult("You tied")
     }
-    else if ((a==="rock" && b==="scissors") || (a==="paper" && b==="rock") || (a==="scissors" && b==="paper")){
+    else if ((choice==="rock" && computerChoice==="scissors") ||
+    (choice==="paper" && computerChoice==="rock") ||
+    (choice==="scissors" && computerChoice==="paper")){
         humanScore++;
-        console.log("You win! your %s beats their %s", a, b)
+        displayResult(`You win! your ${choice} beats their ${computerChoice}`)
     }
     else {
         computerScore++;
-        console.log("You lose... their %s beats your %s", b, a)
+        displayResult(`You lose... their ${computerChoice} beats your ${choice}`)
+    }
+    
+    if (humanScore===5) {
+        let msg = `You have Won with a score of ${humanScore} against ${computerScore}`
+        if (computerScore===0) msg = `FLAWLESS VICTORY! ${msg}`
+        displayResult(msg)
+    }
+    else if (computerScore===5) {
+        let msg = `You have Lost with a score of ${humanScore} against ${computerScore}`
+        if (humanScore===0) msg = `HUMILIATING DEFEAT! ${msg}`
+        displayResult(msg)
     }
 }
 
-function playGame(rounds) {
-    for (i=0;i<rounds;i++) {
-        playRound(getHumanChoice(), getComputerChoice())
-    }
-    if (humanScore > computerScore) {
-        console.log("You have Won with a score of %s against %s", humanScore, computerScore);
-    }
-    else if (humanScore < computerScore) {
-        console.log("You have Lost with a score of %s against %s", humanScore, computerScore);
-    }
-    else {
-        console.log("You tied with a score of %s", humanScore);
-    }
+
+function onOptionClicked(e) {
+    value = e.currentTarget.id
+    playRound(value)
 }
 
-playGame(5);
+const buttons = document.querySelectorAll(".rps-option")
+for (let button of buttons){
+    button.addEventListener("click", onOptionClicked)
+}
